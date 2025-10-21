@@ -1,0 +1,168 @@
+:root {
+  --bg: #ffffff;
+  --ink: #111111;
+  --muted: #6b6b6b;
+  --accent: #2c3daa; /* azul principal */
+  --accent-ink: #ffffff;
+  --line: #eaeaea;
+  --card: #fafafa;
+
+  --radius: 14px;
+  --shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  margin: 0;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Contenedor principal */
+main {
+  width: 100%;
+  max-width: 900px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Título principal */
+h1 {
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  text-align: center;
+  margin-bottom: 1rem;
+  background: var(--accent);
+  padding: 1rem;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 15px rgba(44, 61, 170, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Secciones */
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Etiquetas */
+label {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Inputs y select */
+input,
+select {
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  outline: none;
+  width: 100%;
+  background: #fff;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(44, 61, 170, 0.1);
+}
+
+/* Resumen del pedido */
+.resumen-pedido {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.resumen-pedido h2 {
+  color: var(--accent);
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.5rem 0;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.precio {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.total {
+  text-align: right;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 0.5rem;
+}
+
+/* Botón principal */
+.btn {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: none;
+  padding: 1rem;
+  border-radius: var(--radius);
+  width: 100%;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+  margin-top: 1rem;
+}
+
+.btn:hover {
+  background: #1f2b7a;
+  transform: scale(1.02);
+}
+
+/* Formulario */
+.formulario-compra {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.formulario-compra h2 {
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+}
+

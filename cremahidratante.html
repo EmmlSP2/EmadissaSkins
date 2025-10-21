@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crema Hidratante Facial - Emadissa</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { font-family: 'Inter', sans-serif; background: #f9f9f9; margin:0; padding:0; }
+  .container { max-width: 1000px; margin: auto; padding: 30px; display: flex; flex-wrap: wrap; gap: 40px; }
+  .product-image { flex: 1; min-width: 300px; }
+  .product-image img { width: 100%; border-radius: 20px; }
+  .product-info { flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 20px; }
+  .product-info h1 { font-size: 32px; color: #333; }
+  .product-info p { font-size: 16px; color: #555; line-height: 1.6; }
+  .btn { display: inline-block; background: #5b7bfa; color: white; padding: 12px 24px; border-radius: 12px; text-decoration: none; font-weight: 500; transition: 0.2s; cursor:pointer; text-align:center; }
+  .btn:hover { background: #4460d6; }
+  select { padding: 10px; border-radius: 10px; border: 1px solid #ccc; width: 100%; max-width: 200px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="product-image">
+    <img src="cremahidratante.jpg" alt="Crema Hidratante Facial">
+  </div>
+  <div class="product-info">
+    <h1>Crema Hidratante Facial</h1>
+    <p>Hidratación profunda con textura ligera. Mantiene la piel suave, flexible y protegida. Ideal para todo tipo de piel, incluso sensible.</p>
+    <p><strong>Beneficios:</strong> Hidratación intensa, suavidad y protección.</p>
+    <p><strong>Modo de uso:</strong> Aplicar sobre rostro limpio mañana y noche. Masajear suavemente hasta su completa absorción.</p>
+
+    <label for="tipoPiel">Tipo de piel:</label>
+    <select id="tipoPiel">
+      <option value="seca">Seca</option>
+      <option value="mixta">Mixta</option>
+      <option value="grasa">Grasa</option>
+    </select>
+
+    <button class="btn" id="addCartBtn">Agregar al carrito</button>
+  </div>
+</div>
+
+<script>
+const addCartBtn = document.getElementById('addCartBtn');
+const tipoPielSelect = document.getElementById('tipoPiel');
+
+addCartBtn.addEventListener('click', () => {
+  const tipoPiel = tipoPielSelect.value;
+  const product = {
+    name: `Crema Hidratante Facial (${tipoPiel})`,
+    price: 58000
+  };
+
+ 
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  cart.push(product);
+  localStorage.setItem('cart', JSON.stringify(cart));
+
+ 
+  window.location.href = 'index.html';
+});
+</script>
+
+</body>
+</html>

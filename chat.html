@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EMADISSA - Chat con IA</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f9f9f9, #f0f4ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .chat-container {
+    background-color: #fffdfc;
+    border-radius: 25px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    width: 370px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 1s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .chat-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+  }
+
+  .chat-header img {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  .chat-header h4 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+  }
+
+  .chat-box {
+    height: 320px;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .chat-message {
+    animation: fadeMessage 0.3s ease;
+  }
+
+  @keyframes fadeMessage {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .user { text-align: right; color: #5b7bfa; font-weight: 500; }
+  .bot { text-align: left; color: #333; }
+
+  .chat-input {
+    display: flex;
+    margin-top: 10px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 5px 10px;
+    background-color: white;
+  }
+
+  .chat-input input {
+    border: none;
+    flex: 1;
+    outline: none;
+    font-size: 14px;
+  }
+
+  .chat-input button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #5b7bfa;
+    transition: transform 0.2s;
+  }
+
+  .chat-input button:hover {
+    transform: scale(1.1);
+  }
+
+  a { color: #007bff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">
+      <img src="logoemadissa3.jpg" alt="Logo EMADISSA">
+      <h4>EMADISSA - Chat con IA</h4>
+    </div>
+    <div class="chat-box" id="chat-box">
+      <div class="chat-message bot"><b>IA:</b> ¡Hola! Soy tu asistente virtual de belleza. Responde 6 preguntas y te recomendaré el producto ideal para tu piel.</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="user-input" placeholder="Escribe tu respuesta..." />
+      <button id="send-btn">➤</button>
+    </div>
+  </div>
+
+<script>
+const chatBox = document.getElementById('chat-box');
+const userInput = document.getElementById('user-input');
+const sendBtn = document.getElementById('send-btn');
+
+const questions = [
+  "1️⃣ ¿Cuál es tu tipo de piel? (seca / grasa / mixta / sensible)",
+  "2️⃣ ¿Tu piel tiene manchas o decoloración? (sí / no)",
+  "3️⃣ ¿Quieres más hidratación o luminosidad? (hidratación / luminosidad)",
+  "4️⃣ ¿Prefieres productos naturales o más concentrados? (naturales / concentrados)",
+  "5️⃣ ¿Tienes acné o puntos negros? (sí / no)",
+  "6️⃣ ¿Quieres un producto para usar día o noche? (día / noche)"
+];
+
+const products = [
+  { name: "Crema de Vitamina C", link: "producto-vitamina-c.html", rules: a =>
+      (["seca","mixta"].includes(a.tipoPiel)) && a.manchas==="sí" && a.objetivo==="luminosidad" },
+  { name: "Crema Hidratante", link: "producto-crema-hidratante.html", rules: a =>
+      (["seca","sensible"].includes(a.tipoPiel)) && a.objetivo==="hidratación" },
+  { name: "Serum", link: "producto-serum.html", rules: a =>
+      (["grasa","mixta"].includes(a.tipoPiel)) && a.acné==="sí" && ["luminosidad","hidratación"].includes(a.objetivo) },
+  { name: "Jabón Facial", link: "producto-jabon.html", rules: a =>
+      (["grasa","mixta"].includes(a.tipoPiel)) && a.acné==="sí" }
+];
+
+let currentQuestion = 0;
+let answers = {};
+
+function showMessage(message, sender){
+  const msg = document.createElement("div");
+  msg.className = sender + " chat-message";
+  msg.innerHTML = `<b>${sender === "bot" ? "IA" : "Tú"}:</b> ${message}`;
+  chatBox.appendChild(msg);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function askQuestion(){
+  if(currentQuestion < questions.length){
+    showMessage(questions[currentQuestion], "bot");
+  } else {
+    showRecommendation();
+  }
+}
+
+function showRecommendation(){
+  const recommended = products.find(p => p.rules(answers)) || products[1]; // fallback mínimo
+  showMessage(`🎉 Te recomendamos: <b>${recommended.name}</b><br><a href="${recommended.link}" target="_blank">Haz clic aquí para comprarlo</a>`, "bot");
+}
+
+function handleAnswer(answer){
+  switch(currentQuestion){
+    case 0: answers.tipoPiel = answer.toLowerCase(); break;
+    case 1: answers.manchas = answer.toLowerCase(); break;
+    case 2: answers.objetivo = answer.toLowerCase(); break;
+    case 3: answers.prefNatural = answer.toLowerCase(); break;
+    case 4: answers.acné = answer.toLowerCase(); break;
+    case 5: answers.uso = answer.toLowerCase(); break;
+  }
+}
+
+function sendMessage(){
+  const message = userInput.value.trim();
+  if(!message) return;
+
+  showMessage(message, "user");
+  handleAnswer(message);
+  userInput.value = '';
+  currentQuestion++;
+  askQuestion();
+}
+
+sendBtn.addEventListener('click', sendMessage);
+userInput.addEventListener('keypress', e => { if(e.key==='Enter') sendMessage(); });
+
+
+setTimeout(askQuestion, 500);
+</script>
+</body>
+</html>
+

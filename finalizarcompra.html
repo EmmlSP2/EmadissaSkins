@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #e6f0fa; /* azul suave */
+        }
+        .container {
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+        }
+        .productos, .formulario {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .productos {
+            flex: 2;
+        }
+        .formulario {
+            flex: 1;
+        }
+        .producto {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .producto img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+        .producto-info {
+            flex: 1;
+        }
+        .producto-info h4 {
+            margin: 0 0 5px 0;
+        }
+        .producto-info p {
+            margin: 0;
+        }
+        .total {
+            font-weight: bold;
+            text-align: right;
+            margin-top: 15px;
+            font-size: 18px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, select, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        textarea {
+            resize: vertical;
+        }
+        button {
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+        button:hover {
+            background-color: #3571b8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Productos -->
+    <div class="productos" id="carritoProductos">
+        <h2>Productos en tu carrito</h2>
+    </div>
+
+    <!-- Formulario -->
+    <div class="formulario">
+        <h2>Formulario de Compra</h2>
+        <form id="formCompra">
+            <label for="nombre">Nombre completo:</label>
+            <input type="text" id="nombre" placeholder="Tu nombre" required>
+
+            <label for="email">Correo electrónico:</label>
+            <input type="email" id="email" placeholder="correo@ejemplo.com" required>
+
+            <label for="direccion">Dirección:</label>
+            <input type="text" id="direccion" placeholder="Calle, ciudad, país" required>
+
+            <label for="telefono">Teléfono:</label>
+            <input type="tel" id="telefono" placeholder="Ej: +57 3001234567" required>
+
+            <label for="pago">Método de pago:</label>
+            <select id="pago" required>
+                <option value="">Seleccione</option>
+                <option value="tarjeta">Tarjeta de crédito/débito</option>
+                <option value="efectivo">Efectivo contra entrega</option>
+                <option value="paypal">PayPal</option>
+            </select>
+
+            <label for="notas">Notas adicionales:</label>
+            <textarea id="notas" rows="4" placeholder="Si tienes alguna instrucción extra"></textarea>
+
+            <button type="submit">Finalizar Compra</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Carrito dinámico
+    let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+    const carritoProductos = document.getElementById('carritoProductos');
+
+    function mostrarCarrito() {
+        carritoProductos.innerHTML = '<h2>Productos en tu carrito</h2>';
+        let total = 0;
+
+        carrito.forEach((item, index) => {
+            const subtotal = item.precio * item.cantidad;
+            total += subtotal;
+
+            const div = document.createElement('div');
+            div.classList.add('producto');
+            div.innerHTML = `
+                <img src="${item.imagen}" alt="${item.nombre}">
+                <div class="producto-info">
+                    <h4>${item.nombre}</h4>
+                    <p>Precio: $${item.precio}</p>
+                    <p>Cantidad: ${item.cantidad}</p>
+                    <p>Subtotal: $${subtotal}</p>
+                </div>
+                <button onclick="eliminarProducto(${index})">Eliminar</button>
+            `;
+            carritoProductos.appendChild(div);
+        });
+
+        const totalDiv = document.createElement('div');
+        totalDiv.classList.add('total');
+        totalDiv.textContent = `Total: $${total}`;
+        carritoProductos.appendChild(totalDiv);
+    }
+
+    function eliminarProducto(index) {
+        carrito.splice(index, 1);
+        localStorage.setItem('carrito', JSON.stringify(carrito));
+        mostrarCarrito();
+    }
+
+    mostrarCarrito();
+
+    // Formulario de compra
+    const formCompra = document.getElementById('formCompra');
+    formCompra.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // Aquí podrías enviar la info a un servidor
+        alert('¡Compra realizada con éxito!');
+
+        carrito = [];
+        localStorage.setItem('carrito', JSON.stringify(carrito));
+        mostrarCarrito();
+        formCompra.reset();
+    });
+</script>
+
+</body>
+</html>

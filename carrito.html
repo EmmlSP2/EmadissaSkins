@@ -1,0 +1,26 @@
+<div id="listaCarrito"></div>
+<p class="total" id="total"></p>
+<a href="finalizarcompra.html"><button class="btn">Continuar con la compra</button></a>
+
+<script>
+const lista = document.getElementById('listaCarrito');
+const total = document.getElementById('total');
+const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+let suma = 0;
+lista.innerHTML = '';
+carrito.forEach(prod => {
+  const item = document.createElement('div');
+  item.classList.add('producto');
+  item.innerHTML = `
+    <img src="${prod.imagen}" alt="${prod.nombre}">
+    <div>
+      <p><strong>${prod.nombre}</strong></p>
+      <p>$${prod.precio} x ${prod.cantidad || 1}</p>
+    </div>
+  `;
+  lista.appendChild(item);
+  suma += prod.precio * (prod.cantidad || 1);
+});
+total.textContent = "Total: $" + suma;
+</script>
